@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Wishlist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+    <h2>Your Wishlist</h2>
+    <div class="row" id="wishlistContainer"></div>
+</div>
+
+<script>
+// Load movies
+const movies = JSON.parse(localStorage.getItem("moviesData")) || [];
+const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+const container = document.getElementById("wishlistContainer");
+
+// Filter movies present in wishlist
+const wishMovies = movies.filter(m => wishlist.includes(m.id));
+
+if (wishMovies.length === 0) {
+    container.innerHTML = "<h4>No movies added to wishlist.</h4>";
+}
+
+wishMovies.forEach(movie => {
+    container.innerHTML += `
+        <div class="col-md-4 mb-4">
+            <div class="card shadow">
+                <img src="${movie.img}" class="card-img-top" height="350">
+                <div class="card-body">
+                    <h5>${movie.name}</h5>
+                    <p><b>Director:</b> ${movie.director}</p>
+                    <button class="btn btn-primary" onclick="openDetails(${movie.id})">
+                        View Details
+                    </button>
+                    <button class="btn btn-danger" onclick="remove(${movie.id})">
+                        Remove
+                    </button>
+                    <button class="btn btn-secondary" onclick="home()">
+                        Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+});
+
+function openDetails(id) {
+    localStorage.setItem("movieDetails", id);
+    window.location.href = "details.html";
+}
+
+function remove(id) {
+    // Remove the id from wishlist array
+    const updatedList = wishlist.filter(movieId => movieId !== id);
+
+    // Update localStorage
+    localStorage.setItem("wishlist", JSON.stringify(updatedList));
+
+    // Refresh the page to update UI
+    location.reload();
+}
+
+function home(){
+    window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>
